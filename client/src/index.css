@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #fff4f1;
+  --color-solid: #dc583e;
+  --color-solidOne: #ac2c28;
+  --color-solidTwo: #fd872f;
+  --color-tertiary: #d95942;
+  --color-textColor: #404040;
+  --color-gray-50: #7b7b7b;
+}
+
+html,
+body {
+  background-color: var(--color-primary);
+  scroll-behavior: smooth;
+  font-family: "Inter", sans-serif;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+@layer components {
+  .max-padd-container {
+    @apply mx-auto max-w-[1440px] px-4 lg:px-12;
+  }
+  .flexCenter {
+    @apply flex justify-center items-center;
+  }
+  .flexStart {
+    @apply flex items-center justify-start;
+  }
+  .flexEnd {
+    @apply flex items-center justify-end;
+  }
+  .flexBetween {
+    @apply flex justify-between items-center;
+  }
+
+  /* button */
+  .btn-solid {
+    @apply px-6 py-2 active:scale-95 transition bg-solid  rounded text-white text-sm font-medium;
+  }
+  .btn-light {
+    @apply px-6 py-2 active:scale-95 transition bg-gray-500/20 border border-gray-500/20 rounded text-textColor text-sm font-medium;
+  }
+  .btn-outline {
+    @apply px-6 py-2 active:scale-95 transition border border-gray-500/20 rounded text-textColor text-sm font-medium;
+  }
+  .btn-white {
+    @apply px-6 py-2 active:scale-95 transition text-textColor bg-white text-sm font-medium;
+  }
+}
+
+/* utilites */
+@layer utilities {
+  .active-link {
+    @apply relative after:w-2/5 after:h-1 after:rounded-full after:bg-solid after:absolute after:-bottom-0.5 after:right-3;
+  }
+}
